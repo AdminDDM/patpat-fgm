@@ -1,0 +1,55 @@
+package rolano.targetpats;
+import java.util.*;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.*;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+public final class PatRelay implements ModInitializer {
+    public record Request(int target, boolean right) implements CustomPacketPayload {
+        public static final Type<Request> TYPE=new Type<>(Identifier.fromNamespaceAndPath("patpat_fgm_support","request_v1"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,Request> CODEC=StreamCodec.of((b,p)->{b.writeInt(p.target); b.writeBoolean(p.right);}, b->new Request(b.readInt(),b.readBoolean()));
+        public Type<Request> type(){return TYPE;}
+    }
+    public record Opt(boolean allowed) implements CustomPacketPayload {
+        public static final Type<Opt> TYPE=new Type<>(Identifier.fromNamespaceAndPath("patpat_fgm_support","opt_v1"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,Opt> CODEC=StreamCodec.of((b,p)->b.writeBoolean(p.allowed),b->new Opt(b.readBoolean()));
+        public Type<Opt> type(){return TYPE;}
+    }
+    public record Effect(int target,boolean right) implements CustomPacketPayload {
+        public static final Type<Effect> TYPE=new Type<>(Identifier.fromNamespaceAndPath("patpat_fgm_support","effect_v1"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,Effect> CODEC=StreamCodec.of((b,p)->{b.writeInt(p.target); b.writeBoolean(p.right);},b->new Effect(b.readInt(),b.readBoolean()));
+        public Type<Effect> type(){return TYPE;}
+    }
+    public record Reduced(int target) implements CustomPacketPayload {
+        public static final Type<Reduced> TYPE=new Type<>(Identifier.fromNamespaceAndPath("patpat_fgm_support","reduced_v1"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,Reduced> CODEC=StreamCodec.of((b,p)->b.writeInt(p.target),b->new Reduced(b.readInt()));
+        public Type<Reduced> type(){return TYPE;}
+    }
+    private final Set<UUID> blocked=new HashSet<>();
+    private final Map<UUID,Long> cooldown=new HashMap<>();
+    public void onInitialize(){
+        PayloadTypeRegistry.playC2S().register(Request.TYPE,Request.CODEC);
+        PayloadTypeRegistry.playC2S().register(Opt.TYPE,Opt.CODEC);
+        PayloadTypeRegistry.playS2C().register(Effect.TYPE,Effect.CODEC);
+        PayloadTypeRegistry.playS2C().register(Reduced.TYPE,Reduced.CODEC);
+        ServerPlayConnectionEvents.DISCONNECT.register((h,s)->{blocked.remove(h.player.getUUID());cooldown.remove(h.player.getUUID());});
+        ServerPlayNetworking.registerGlobalReceiver(Opt.TYPE,(p,c)->{if(p.allowed)blocked.remove(c.player().getUUID());else blocked.add(c.player().getUUID());});
+        ServerPlayNetworking.registerGlobalReceiver(Request.TYPE,(p,c)->{
+            ServerPlayer from=c.player();
+            if(from.isSpectator()||!from.isAlive()||!ServerPlayNetworking.canSend(from,Effect.TYPE))return;
+            long now=System.nanoTime();
+            if(now-cooldown.getOrDefault(from.getUUID(),now-1_000_000_000L)<200_000_000L)return;
+            cooldown.put(from.getUUID(),now);
+            if(!(from.level().getEntity(p.target) instanceof ServerPlayer to)||to==from||!to.isAlive()||to.isSpectator()||!from.isWithinEntityInteractionRange(to,0.5)||!from.hasLineOfSight(to))return;
+            if(blocked.contains(to.getUUID())){
+                if(ServerPlayNetworking.canSend(from,Reduced.TYPE))ServerPlayNetworking.send(from,new Reduced(to.getId()));
+                return;
+            }
+            for(ServerPlayer receiver:from.level().players())if(receiver.distanceToSqr(to)<=48*48 && ServerPlayNetworking.canSend(receiver,Effect.TYPE))ServerPlayNetworking.send(receiver,new Effect(to.getId(),p.right));
+        });
+    }
+}
+

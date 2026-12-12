@@ -1,0 +1,6 @@
+{
+  "key.patpat_fgm_support.toggle_targeted_pats": "Toggle Targeted Pats",
+  "key.category.patpat_fgm_support.controls": "PatPatFGM Support",
+  "message.patpat_fgm_support.allowed": "Targeted pats: ON",
+  "message.patpat_fgm_support.blocked": "Targeted pats: OFF"
+}

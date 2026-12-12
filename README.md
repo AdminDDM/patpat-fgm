@@ -2,6 +2,8 @@
 
 PatPatFGM Support is a Fabric add-on that connects [PatPat](https://modrinth.com/mod/patpat) with [Female Gender Mod](https://modrinth.com/mod/female-gender). Aim at the chest of a player using the female model to play a separate pat animation. Patting their head or aiming elsewhere still works like normal PatPat.
 
+<img src="ports/26.1.2/fabric/src/main/resources/assets/patpat_fgm_support/icon.png" alt="PatPatFGM Support icon" width="256">
+
 ## How to use it
 
 Aim at the chest and use your usual PatPat controls (Shift + right-click by default). The targeted animation moves the part you're aiming at without showing the floating PatPat hand. Your character's arm swing follows your PatPat settings.

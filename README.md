@@ -31,6 +31,8 @@ There is no build for Minecraft 26.4 because PatPat has no Fabric release for th
 
 Without server support, only the player doing the pat sees the targeted effect. To share the effect and respect other players' toggle settings, install the matching version of this add-on on your **Fabric server**, or use [**Female Gender Paper**](https://github.com/AdminDDM/female-gender-paper) on **Paper**. The plugin is a separate download; see the [Paper build table](https://github.com/AdminDDM/female-gender-paper#downloads) for matching versions. Players need the client add-on to see the targeted effect.
 
+![PatPatFGM multiplayer demo](docs/multiplayer.gif)
+
 ## Build from source
 
 Each Minecraft version has its own project under `ports/<minecraft>/fabric`. For example, to build for 26.2:

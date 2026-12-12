@@ -12,6 +12,8 @@ To choose whether other players can use targeted pats on you, assign **Toggle Ta
 
 ## Installation and compatible versions
 
+![Multiplayer setup: two clients with the mod, connected through a server with the plugin or mod](docs/multiplayer-setup.png)
+
 Install **Fabric Loader** and **Fabric API**. Put the add-on, Female Gender Mod, and PatPat JARs from the same row below in your client's `mods` folder. If you're updating, remove the old add-on JAR first.
 
 | Minecraft | PatPatFGM Support | Female Gender Mod | PatPat |

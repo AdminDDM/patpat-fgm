@@ -1,8 +1,8 @@
+<img align="right" src="ports/26.1.2/fabric/src/main/resources/assets/patpat_fgm_support/icon.png" width="64" alt="PatPatFGM Support mod icon">
+
 # PatPatFGM Support
 
 PatPatFGM Support is an add-on that connects [PatPat](https://modrinth.com/mod/patpat) with [Female Gender Mod](https://modrinth.com/mod/female-gender). It adds targeted pats for supported parts of the player model. Regular PatPat interactions still work as usual.
-
-<img src="ports/26.1.2/fabric/src/main/resources/assets/patpat_fgm_support/icon.png" alt="PatPatFGM Support icon" width="256">
 
 ## How to use it
 

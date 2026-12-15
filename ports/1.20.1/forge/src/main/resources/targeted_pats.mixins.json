@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"rolano.targetpats.mixin","plugin":"rolano.targetpats.MixinGate","compatibilityLevel":"JAVA_17","client":["WorldRender","Layer","PatRequest"],"injectors":{"defaultRequire":1}}

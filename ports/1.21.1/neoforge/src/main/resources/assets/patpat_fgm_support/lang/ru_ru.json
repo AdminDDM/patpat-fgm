@@ -1,0 +1,8 @@
+{
+  "key.patpat_fgm_support.open_settings": "Открыть настройки PatPatFGM",
+  "settings.patpat_fgm_support.title": "Настройки PatPatFGM Support",
+  "settings.patpat_fgm_support.allowed": "Разрешить другим целевые поглаживания: %s",
+  "settings.patpat_fgm_support.sound": "Звук целевых поглаживаний: %s",
+  "settings.patpat_fgm_support.hand": "Показывать руку при поглаживании: %s",
+  "key.categories.patpat_fgm_support": "PatPatFGM Support"
+}

@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+group = 'io.github.rolano'
+version = '0.1.6'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+repositories {
+    maven { url = 'https://api.modrinth.com/maven' }
+    maven { url = 'https://cursemaven.com' }
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.28'
+    compileOnly fg.deobf('maven.modrinth:dw7LChq9:ukIOwIhP')
+    compileOnly fg.deobf('curse.maven:female-gender-neoforge-481655:4896743')
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+    options.compilerArgs += '-proc:none'
+}
+tasks.named('jar') {
+    archiveFileName = 'patpat-fgm-support-0.1.6-mc1.20.1-forge.jar'
+    manifest.attributes('MixinConfigs': 'targeted_pats.mixins.json')
+    from('../../../LICENSE')
+    finalizedBy 'reobfJar'
+}

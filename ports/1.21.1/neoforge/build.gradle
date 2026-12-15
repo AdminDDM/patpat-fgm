@@ -1,0 +1,51 @@
+buildscript {
+    if (!project.hasProperty('neoCompileClasspath')) {
+        repositories {
+            maven { url = 'https://maven.neoforged.net/releases' }
+            gradlePluginPortal()
+            mavenCentral()
+        }
+        dependencies { classpath 'net.neoforged:moddev-gradle:2.0.150' }
+    }
+}
+
+plugins { id 'java' }
+
+def offlineClasspath = providers.gradleProperty('neoCompileClasspath').orNull
+if (offlineClasspath == null) {
+    apply plugin: 'net.neoforged.moddev'
+    neoForge { version = '21.1.268' }
+}
+
+group = 'io.github.rolano'
+version = '0.1.6'
+
+
+repositories {
+    maven { url = 'https://api.modrinth.com/maven' }
+}
+
+dependencies {
+    if (offlineClasspath != null) {
+        compileOnly files(offlineClasspath.split(java.io.File.pathSeparator))
+    } else {
+        compileOnly 'maven.modrinth:bcOsQHnC:kKffHCGl'
+        compileOnly 'maven.modrinth:dw7LChq9:VKC3j9lS'
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs += '-proc:none'
+}
+
+tasks.named('jar') {
+    archiveFileName = 'patpat-fgm-support-0.1.6-mc1.21.1-neoforge.jar'
+    from('../../../LICENSE')
+}

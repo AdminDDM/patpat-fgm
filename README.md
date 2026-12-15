@@ -1,18 +1,18 @@
 # PatPatFGM Support
 
-PatPatFGM Support is a Fabric add-on that connects [PatPat](https://modrinth.com/mod/patpat) with [Female Gender Mod](https://modrinth.com/mod/female-gender). Aim at the chest of a player using the female model to play a separate pat animation. Patting their head or aiming elsewhere still works like normal PatPat.
+PatPatFGM Support is a Fabric add-on that connects [PatPat](https://modrinth.com/mod/patpat) with [Female Gender Mod](https://modrinth.com/mod/female-gender). It adds targeted pats for supported parts of the player model. Regular PatPat interactions still work as usual.
 
 <img src="ports/26.1.2/fabric/src/main/resources/assets/patpat_fgm_support/icon.png" alt="PatPatFGM Support icon" width="256">
 
 ## How to use it
 
-Aim at a supported part and use your usual PatPat controls (Shift + right-click by default). In 0.1.6, the hand comes in from the side at the contact point. Your character's arm swing still follows your PatPat settings.
+Aim at a supported part and use your usual PatPat controls (Shift + right-click by default). Your character's arm swing still follows your PatPat settings.
 
-Open **PatPatFGM Support Settings** through **Mod Menu**, or assign **Open PatPatFGM Settings** in **Options → Controls → Key Binds**. The key is unbound by default. You can independently toggle targeted-pat sound, the side hand, and whether other players can target-pat you. Normal PatPat remains unchanged.
+Open **PatPatFGM Support Settings** through **Mod Menu**, or assign **Open PatPatFGM settings** in **Options → Controls → Key Binds**. The key is unbound by default. Starting with 0.1.6, you can independently toggle the hand animation and sound for targeted pats. You can also choose whether other players can use targeted pats on you. These settings do not affect regular pats.
 
 ## Installation and compatible versions
 
-Install **Fabric Loader** and **Fabric API**. Put the add-on, Female Gender Mod, and PatPat JARs from the same row below in your client's `mods` folder. The table links the previously published builds; use the matching 0.1.6 JAR for the new settings and side hand. If you're updating, remove the old add-on JAR first.
+Install **Fabric Loader** and **Fabric API**. Put the add-on, Female Gender Mod, and PatPat JARs from the same row below in your client's `mods` folder. The table links the previously published builds; use the matching 0.1.6 JAR for the settings menu. If you're updating, remove the old add-on JAR first.
 
 | Minecraft | PatPatFGM Support | Female Gender Mod | PatPat |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ There is no build for Minecraft 26.4 because PatPat has no Fabric release for th
 
 ## Multiplayer
 
-Without server support, only the player doing the pat sees the targeted effect. To share the effect and respect other players' toggle settings, install the matching version of this add-on on your **Fabric server**, or use [**Female Gender Paper**](https://github.com/AdminDDM/female-gender-paper) on **Paper**. The plugin is a separate download; see the [Paper build table](https://github.com/AdminDDM/female-gender-paper#downloads) for matching versions. Players need the client add-on to see the targeted effect. 0.1.6 still uses the existing server protocol. The initiator sees the exact contact point; other clients see the hand at the selected part’s front-center anchor because the packet identifies the part, not the precise point.
+Without server support, only the player doing the pat sees the targeted effect. To share the effect and respect other players' toggle settings, install the matching version of this add-on on your **Fabric server**, or use [**Female Gender Paper**](https://github.com/AdminDDM/female-gender-paper) on **Paper**. The plugin is a separate download; see the [Paper build table](https://github.com/AdminDDM/female-gender-paper#downloads) for matching versions. Players need the client add-on to see the targeted effect. Version 0.1.6 uses the existing server protocol, so no plugin update is required.
 
 ![Multiplayer setup: two clients with the mod, connected through a server with the plugin or mod](docs/multiplayer-setup.png)
 

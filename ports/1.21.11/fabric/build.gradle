@@ -1,6 +1,6 @@
 plugins { id 'net.fabricmc.fabric-loom-remap' version '1.17.21' }
 group = 'io.github.rolano'
-version = '0.1.4'
+version = '0.1.6'
 base { archivesName = 'patpat-fgm-support' }
 repositories { maven { url = 'https://api.modrinth.com/maven' } }
 dependencies {
@@ -10,6 +10,7 @@ dependencies {
     modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11'
     modCompileOnly 'maven.modrinth:bcOsQHnC:W7WJBV1r'
     modCompileOnly 'maven.modrinth:dw7LChq9:z8VBk6yE'
+    modCompileOnly 'maven.modrinth:mOgUt4GM:cLkYaVuL'
 }
 java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }

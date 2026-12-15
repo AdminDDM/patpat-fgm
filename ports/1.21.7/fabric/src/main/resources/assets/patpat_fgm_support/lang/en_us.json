@@ -1,6 +1,9 @@
 {
-  "key.patpat_fgm_support.toggle_targeted_pats": "Toggle Targeted Pats",
-  "key.categories.patpat_fgm_support": "PatPatFGM Support",
-  "message.patpat_fgm_support.enabled": "Targeted pats: ON",
-  "message.patpat_fgm_support.disabled": "Targeted pats: OFF"
+  "key.patpat_fgm_support.open_settings": "Open PatPatFGM settings",
+  "settings.patpat_fgm_support.title": "PatPatFGM Support settings",
+  "settings.patpat_fgm_support.allowed": "Allow others to use targeted pats: %s",
+  "settings.patpat_fgm_support.sound": "Targeted pat sound: %s",
+  "settings.patpat_fgm_support.hand": "Show targeted pat hand: %s",
+  "key.category.patpat_fgm_support.controls": "PatPatFGM Support",
+  "key.categories.patpat_fgm_support": "PatPatFGM Support"
 }

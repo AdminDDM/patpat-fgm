@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "patpat_fgm_support",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "name": "PatPatFGM Support",
   "authors": [
     "rolano"
@@ -13,6 +13,9 @@
     ],
     "client": [
       "rolano.targetpats.PatClient"
+    ],
+    "modmenu": [
+      "rolano.targetpats.PatModMenu"
     ]
   },
   "mixins": [
@@ -28,8 +31,12 @@
     "java": ">=25"
   },
   "suggests": {
-    "female_gender_mod": ["5.0.0", "5.1.0"],
-    "patpat": "1.3.1+26.1+fabric"
+    "female_gender_mod": [
+      "5.0.0",
+      "5.1.0"
+    ],
+    "patpat": "1.3.1+26.1+fabric",
+    "modmenu": "*"
   },
   "description": "Adds targeted pats to Female Gender Mod with PatPat.",
   "contact": {

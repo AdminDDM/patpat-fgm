@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'io.github.rolano'
-version = '0.1.4'
+version = '0.1.6'
 
 repositories {
     maven { url = 'https://api.modrinth.com/maven' }
@@ -15,6 +15,7 @@ dependencies {
     implementation 'net.fabricmc.fabric-api:fabric-api:0.169.0+26.3'
     compileOnly 'maven.modrinth:bcOsQHnC:OvOq6gZ6'
     compileOnly 'maven.modrinth:dw7LChq9:WVRk2pJA'
+    compileOnly 'maven.modrinth:mOgUt4GM:l3vdx2pJ'
 }
 
 java {
@@ -28,6 +29,6 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 tasks.named('jar') {
-    archiveFileName = 'patpat-fgm-support-0.1.4-mc26.3-fabric.jar'
+    archiveFileName = 'patpat-fgm-support-0.1.6-mc26.3-fabric.jar'
 }
 

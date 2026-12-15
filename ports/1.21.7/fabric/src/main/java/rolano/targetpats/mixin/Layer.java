@@ -21,7 +21,7 @@ abstract class Layer {
     private void targetedPatsPart(HumanoidRenderState state,PoseStack pose,MultiBufferSource buffers,int light,int overlay,BreastSide side,CallbackInfo ci){
         if(getEntity(state) instanceof Player player&&EntityConfig.getEntity(player).getGender()==Gender.FEMALE){
             boolean right=side==BreastSide.RIGHT;
-            PatClient.part(player.getUUID(),pose,right?rBreast:lBreast,right);
+            PatClient.part(player.getUUID(),pose,right?rBreast:lBreast,right,buffers,light);
         }
     }
 }

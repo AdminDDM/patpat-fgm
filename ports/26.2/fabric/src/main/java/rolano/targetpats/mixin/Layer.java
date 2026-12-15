@@ -15,7 +15,7 @@ abstract class Layer {
     @Inject(method="renderBreast",at=@At("HEAD"))
     private void targetedPatsPart(HumanoidRenderState state,GenderRenderState gender,PoseStack pose,SubmitNodeCollector nodes,int light,int overlay,BreastSide side,CallbackInfo ci){
         boolean right=side==BreastSide.RIGHT;
-        PatClient.part(gender,pose,right?rBreast:lBreast,right);
+        PatClient.part(gender,pose,right?rBreast:lBreast,right,nodes,light);
     }
 }
 

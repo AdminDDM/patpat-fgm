@@ -12,16 +12,16 @@ Open **PatPatFGM Support Settings** through **Mod Menu**, or assign **Open PatPa
 
 ## Installation and compatible versions
 
-Install **Fabric Loader** and **Fabric API**. Put the add-on, Female Gender Mod, and PatPat JARs from the same row below in your client's `mods` folder. The table links the previously published builds; use the matching 0.1.6 JAR for the settings menu. If you're updating, remove the old add-on JAR first.
+Install **Fabric Loader** and **Fabric API**. Put the add-on, Female Gender Mod, and PatPat JARs from the same row below in your client's `mods` folder. Version 0.1.6 is available for all six Minecraft versions listed below. The 0.1.6 JARs have not been published on GitHub yet. For older builds, see [GitHub Releases](https://github.com/AdminDDM/patpat-fgm/releases). If you're updating, remove the old add-on JAR first.
 
 | Minecraft | PatPatFGM Support | Female Gender Mod | PatPat |
 | --- | --- | --- | --- |
-| 1.21.4 | [0.1.4](https://github.com/AdminDDM/patpat-fgm/releases/download/v1.0-Fabric/patpat-fgm-support-0.1.4-mc1.21.4-fabric.jar) | [`4.3.3+1.21.4`](https://modrinth.com/mod/female-gender/version/T31mEfNe) | [`1.3.1+1.21.4+fabric`](https://modrinth.com/mod/patpat/version/RgxSZon8) |
-| 1.21.7 | [0.1.4](https://github.com/AdminDDM/patpat-fgm/releases/download/v1.0-Fabric/patpat-fgm-support-0.1.4-mc1.21.7-fabric.jar) | [`4.3.4+1.21.7`](https://modrinth.com/mod/female-gender/version/Z3yx6MPE) | [`1.3.1+1.21.7+fabric`](https://modrinth.com/mod/patpat/version/KNgGHAV5) |
-| 1.21.11 | [0.1.4](https://github.com/AdminDDM/patpat-fgm/releases/download/v1.0-Fabric/patpat-fgm-support-0.1.4-mc1.21.11-fabric.jar) | [`5.0.0-Beta.3+1.21.11`](https://modrinth.com/mod/female-gender/version/W7WJBV1r) | [`1.3.1+1.21.11+fabric`](https://modrinth.com/mod/patpat/version/z8VBk6yE) |
-| 26.1.2 | [0.1.5](https://github.com/AdminDDM/patpat-fgm/releases/download/v1.0-Fabric/patpat-fgm-support-0.1.5-mc26.1.2-fabric.jar) | [`5.1.0+mc26.1-fabric`](https://modrinth.com/mod/female-gender/version/jnoXV94n) or [`5.0.0+mc26.1-fabric`](https://modrinth.com/mod/female-gender/version/mQ0Hw48a) | [`1.3.1+26.1+fabric`](https://modrinth.com/mod/patpat/version/6x7D8Zul) |
-| 26.2 | [0.1.5](https://github.com/AdminDDM/patpat-fgm/releases/download/v1.0-Fabric/patpat-fgm-support-0.1.5-mc26.2-fabric.jar) | [`5.1.0+mc26.2-fabric`](https://modrinth.com/mod/female-gender/version/kGufRJhA) or [`5.0.0+mc26.2-fabric`](https://modrinth.com/mod/female-gender/version/cmSsDqFq) | [`1.3.2+26.2+fabric`](https://modrinth.com/mod/patpat/version/VIFZrWcO) |
-| 26.3 | [0.1.4](https://github.com/AdminDDM/patpat-fgm/releases/download/v1.0-Fabric/patpat-fgm-support-0.1.4-mc26.3-fabric.jar) | [`5.1.0+mc26.3-fabric`](https://modrinth.com/mod/female-gender/version/OvOq6gZ6) or [`5.0.0+mc26.3-fabric`](https://modrinth.com/mod/female-gender/version/9HvDgPhr) | [`1.3.2+26.3+fabric`](https://modrinth.com/mod/patpat/version/WVRk2pJA) |
+| 1.21.4 | **0.1.6** | [`4.3.3+1.21.4`](https://modrinth.com/mod/female-gender/version/T31mEfNe) | [`1.3.1+1.21.4+fabric`](https://modrinth.com/mod/patpat/version/RgxSZon8) |
+| 1.21.7 | **0.1.6** | [`4.3.4+1.21.7`](https://modrinth.com/mod/female-gender/version/Z3yx6MPE) | [`1.3.1+1.21.7+fabric`](https://modrinth.com/mod/patpat/version/KNgGHAV5) |
+| 1.21.11 | **0.1.6** | [`5.0.0-Beta.3+1.21.11`](https://modrinth.com/mod/female-gender/version/W7WJBV1r) | [`1.3.1+1.21.11+fabric`](https://modrinth.com/mod/patpat/version/z8VBk6yE) |
+| 26.1.2 | **0.1.6** | [`5.1.0+mc26.1-fabric`](https://modrinth.com/mod/female-gender/version/jnoXV94n) or [`5.0.0+mc26.1-fabric`](https://modrinth.com/mod/female-gender/version/mQ0Hw48a) | [`1.3.1+26.1+fabric`](https://modrinth.com/mod/patpat/version/6x7D8Zul) |
+| 26.2 | **0.1.6** | [`5.1.0+mc26.2-fabric`](https://modrinth.com/mod/female-gender/version/kGufRJhA) or [`5.0.0+mc26.2-fabric`](https://modrinth.com/mod/female-gender/version/cmSsDqFq) | [`1.3.2+26.2+fabric`](https://modrinth.com/mod/patpat/version/VIFZrWcO) |
+| 26.3 | **0.1.6** | [`5.1.0+mc26.3-fabric`](https://modrinth.com/mod/female-gender/version/OvOq6gZ6) or [`5.0.0+mc26.3-fabric`](https://modrinth.com/mod/female-gender/version/9HvDgPhr) | [`1.3.2+26.3+fabric`](https://modrinth.com/mod/patpat/version/WVRk2pJA) |
 
 Use Java 21 for Minecraft 1.21.x and Java 25 for Minecraft 26.x. If the add-on’s key binding is missing, check both dependencies against the table. The add-on does not register the key when either dependency is missing or does not match.
 

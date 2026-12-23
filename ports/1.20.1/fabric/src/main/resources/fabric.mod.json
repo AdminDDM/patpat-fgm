@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "patpat_fgm_support",
+  "version": "0.1.7",
+  "name": "PatPatFGM Support",
+  "authors": [
+    "rolano"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "rolano.targetpats.PatRelay"
+    ],
+    "client": [
+      "rolano.targetpats.PatClient"
+    ],
+    "modmenu": [
+      "rolano.targetpats.PatModMenu"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "targeted_pats.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api": "*",
+    "minecraft": "1.20.1",
+    "java": ">=17"
+  },
+  "suggests": {
+    "wildfire_gender": "1.20-3.0.1",
+    "patpat": "1.3.1+1.20.1+fabric",
+    "modmenu": "*"
+  },
+  "contact": {
+    "sources": "https://github.com/AdminDDM/patpat-fgm"
+  },
+  "icon": "assets/patpat_fgm_support/icon.png"
+}

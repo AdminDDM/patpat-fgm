@@ -1,0 +1,19 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' version '1.17.21' }
+version = '0.1.7'
+group = 'rolano'
+base { archivesName = 'patpat-fgm-support-mc1.20.1-fabric' }
+repositories { maven { url = 'https://api.modrinth.com/maven' } }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.13+1.20.1'
+    modCompileOnly 'maven.modrinth:female-gender:nYZ0oktX'
+    modCompileOnly 'maven.modrinth:patpat:kyQpRZZb'
+    modCompileOnly 'maven.modrinth:modmenu:lEkperf6'
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(17) }
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
+tasks.jar { from '../../../LICENSE' }
+loom { mixin { useLegacyMixinAp = false } }
+tasks.named('remapJar') { archiveFileName = 'patpat-fgm-support-0.1.7-mc1.20.1-fabric.jar' }

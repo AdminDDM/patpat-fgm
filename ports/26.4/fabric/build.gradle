@@ -1,0 +1,33 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.21'
+}
+
+group = 'io.github.rolano'
+version = '0.1.7'
+
+repositories {
+    maven { url = 'https://api.modrinth.com/maven' }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.4'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.170.1+26.4.1'
+    compileOnly 'maven.modrinth:bcOsQHnC:oaEcS7Po'
+    compileOnly 'maven.modrinth:dw7LChq9:cFubOcXN'
+    compileOnly 'maven.modrinth:mOgUt4GM:YGfRZrvk'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+tasks.named('jar') {
+    archiveFileName = 'patpat-fgm-support-0.1.7-mc26.4-26.4.1-fabric.jar'
+}

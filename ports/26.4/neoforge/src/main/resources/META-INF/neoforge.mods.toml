@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[11,)"
+license="MIT"
+issueTrackerURL="https://github.com/AdminDDM/patpat-fgm/issues"
+
+[[mods]]
+modId="patpat_fgm_support"
+version="0.1.7"
+displayName="PatPatFGM Support"
+authors="rolano"
+description="Adds targeted pats to Female Gender Mod with PatPat."
+displayURL="https://github.com/AdminDDM/patpat-fgm"
+logoFile="assets/patpat_fgm_support/icon.png"
+
+[[mixins]]
+config="targeted_pats.mixins.json"
+
+[[dependencies.patpat_fgm_support]]
+modId="minecraft"
+type="required"
+versionRange="[26.4,26.4.1]"
+side="BOTH"
+
+[[dependencies.patpat_fgm_support]]
+modId="neoforge"
+type="required"
+versionRange="[26.4.0.34-beta,)"
+side="BOTH"

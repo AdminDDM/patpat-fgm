@@ -10,9 +10,13 @@ Aim at a supported part and use your usual PatPat controls (Shift + right-click 
 
 Open **PatPatFGM Support Settings** through **Mod Menu** on Fabric or **Mods → PatPatFGM Support → Config** on Forge and NeoForge. You can also assign **Open PatPatFGM settings** in **Options → Controls → Key Binds**. The key is unbound by default. Starting with 0.1.6, you can independently toggle the hand animation and sound for targeted pats. You can also choose whether other players can use targeted pats on you. These settings do not affect regular pats.
 
+## New in 0.1.7
+
+One JAR per loader supports Minecraft **26.4 and 26.4.1** using PatPat 1.3.3 and Female Gender Mod 5.1.1. The settings screen uses the updated 26.4 rendering API. Older versions retain their existing builds. [Compatibility and QA results](docs/qa/26.4-26.4.1.md).
+
 ## Installation and compatible versions
 
-Install the loader for your Minecraft version. **Fabric also requires Fabric API.** Put the add-on, Female Gender Mod, and PatPat JARs for the **same loader and Minecraft version** in your client’s `mods` folder. Remove the old add-on JAR when updating. See [GitHub Releases](https://github.com/AdminDDM/patpat-fgm/releases) for published downloads.
+Install the loader for your Minecraft version. **Fabric also requires Fabric API. For 26.4–26.4.1 use [Fabric API 0.170.1+26.4.1](https://modrinth.com/mod/fabric-api/version/PBs6hru1), which supports both game versions.** Put the add-on, Female Gender Mod, and PatPat JARs for the **same loader and Minecraft version** in your client’s `mods` folder. Remove the old add-on JAR when updating. See [GitHub Releases](https://github.com/AdminDDM/patpat-fgm/releases) for published downloads.
 
 ### Fabric
 
@@ -24,6 +28,7 @@ Install the loader for your Minecraft version. **Fabric also requires Fabric API
 | 26.1.2 | **0.1.6** | [`5.1.0+mc26.1-fabric`](https://modrinth.com/mod/female-gender/version/jnoXV94n) or [`5.0.0+mc26.1-fabric`](https://modrinth.com/mod/female-gender/version/mQ0Hw48a) | [`1.3.1+26.1+fabric`](https://modrinth.com/mod/patpat/version/6x7D8Zul) |
 | 26.2 | **0.1.6** | [`5.1.0+mc26.2-fabric`](https://modrinth.com/mod/female-gender/version/kGufRJhA) or [`5.0.0+mc26.2-fabric`](https://modrinth.com/mod/female-gender/version/cmSsDqFq) | [`1.3.2+26.2+fabric`](https://modrinth.com/mod/patpat/version/VIFZrWcO) |
 | 26.3 | **0.1.6** | [`5.1.0+mc26.3-fabric`](https://modrinth.com/mod/female-gender/version/OvOq6gZ6) or [`5.0.0+mc26.3-fabric`](https://modrinth.com/mod/female-gender/version/9HvDgPhr) | [`1.3.2+26.3+fabric`](https://modrinth.com/mod/patpat/version/WVRk2pJA) |
+| 26.4–26.4.1 | **0.1.7** (same JAR) | [5.1.1+mc26.4-fabric](https://modrinth.com/mod/female-gender/version/oaEcS7Po) | [1.3.3+26.4+fabric](https://modrinth.com/mod/patpat/version/cFubOcXN) |
 
 ### NeoForge
 
@@ -33,6 +38,7 @@ Install the loader for your Minecraft version. **Fabric also requires Fabric API
 | 26.1.2 | 26.1.2.97 | **0.1.6** | [5.1.0](https://modrinth.com/mod/female-gender/version/Nar4HZJg) or [5.0.0](https://modrinth.com/mod/female-gender/version/XKsS44UH) | [1.3.1+26.1+neoforge](https://modrinth.com/mod/patpat/version/IIqMBj5o) |
 | 26.2 | 26.2.0.95 | **0.1.6** | [5.1.0](https://modrinth.com/mod/female-gender/version/WgF0CcA8) | [1.3.2+26.2+neoforge](https://modrinth.com/mod/patpat/version/ocYDiOAg) |
 | 26.3 | 26.3.0.119 | **0.1.6** | [5.1.0](https://modrinth.com/mod/female-gender/version/vmBwjs72) | [1.3.2+26.3+neoforge](https://modrinth.com/mod/patpat/version/ZJRTKW7Z) |
+| 26.4–26.4.1 | 26.4.0.34-beta (26.4); 26.4.1.5-beta (26.4.1) | **0.1.7** (same JAR) | [5.1.1+mc26.4-neoforge](https://modrinth.com/mod/female-gender/version/GnJJsKoy) | [1.3.3+26.4+neoforge](https://modrinth.com/mod/patpat/version/SOqFi4mJ) |
 
 ### Forge
 
@@ -45,6 +51,8 @@ Use **Java 17** for Minecraft 1.20.1, **Java 21** for the 1.21.x builds, and **J
 ## Multiplayer
 
 Without server support, only the player doing the pat sees the targeted effect. To share it and apply the recipient’s targeted-pats setting, install the matching add-on JAR on your modded server. Both interacting players need the client add-on for synchronized targeted effects. On a dedicated server, the add-on provides the relay; the two client dependencies do not need to be installed just to run that relay. On Paper, use [Female Gender Paper](https://github.com/AdminDDM/female-gender-paper#downloads) where a matching plugin build is available. The NeoForge ports for 26.1.2, 26.2, and 26.3 use the existing Paper protocol. There are no matching Female Gender Paper builds for Minecraft 1.20.1 or 1.21.1.
+
+**26.4–26.4.1 NeoForge:** Female Gender Mod 5.1.1 has a dedicated-server startup crash in its own `WildfireLang` initialization, reproducible with Female Gender Mod alone. The add-on itself runs as a dependency-free server relay. Install FGM and PatPat on the clients; for an affected dedicated server, install the relay alone until the upstream issue is fixed. This workaround does not replace Female Gender Mod’s own server-side model synchronization.
 
 ![Multiplayer setup: two clients with the mod, connected through a server with the plugin or mod](docs/multiplayer-setup.png)
 

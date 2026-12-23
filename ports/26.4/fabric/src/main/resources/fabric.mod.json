@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "patpat_fgm_support",
+  "version": "0.1.7",
+  "name": "PatPatFGM Support",
+  "authors": [
+    "rolano"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "rolano.targetpats.PatRelay"
+    ],
+    "client": [
+      "rolano.targetpats.PatClient"
+    ],
+    "modmenu": [
+      "rolano.targetpats.PatModMenu"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "targeted_pats.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": [
+      "26.4",
+      "26.4.1"
+    ],
+    "java": ">=25"
+  },
+  "suggests": {
+    "female_gender_mod": [
+      "5.1.1"
+    ],
+    "patpat": "1.3.3+26.4+fabric",
+    "modmenu": "*"
+  },
+  "icon": "assets/patpat_fgm_support/icon.png",
+  "contact": {
+    "sources": "https://github.com/AdminDDM/patpat-fgm"
+  },
+  "description": "Adds targeted PatPat interactions to Female Gender Mod.",
+  "license": "MIT"
+}

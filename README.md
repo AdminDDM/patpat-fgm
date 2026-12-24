@@ -12,7 +12,7 @@ Open **PatPatFGM Support Settings** through **Mod Menu** on Fabric or **Mods →
 
 ## New in 0.1.7
 
-One JAR per loader supports Minecraft **26.4 and 26.4.1** using PatPat 1.3.3 and Female Gender Mod 5.1.1. The settings screen uses the updated 26.4 rendering API. The separate Fabric 1.20.1 port also uses 0.1.7 and the older FGM 3.0.1 API. Other previous builds remain unchanged. [Compatibility and QA results](docs/qa/26.4-26.4.1.md).
+One JAR per loader supports Minecraft **26.4 and 26.4.1** using PatPat 1.3.3 and Female Gender Mod 5.1.1. The settings screen uses the updated 26.4 rendering API. Separate Fabric 1.20.1 and 1.21.1 ports also use 0.1.7, with the older FGM 3.0.1 and 3.2.1 APIs respectively. Other previous builds remain unchanged. [Compatibility and QA results](docs/qa/26.4-26.4.1.md).
 
 ## Installation and compatible versions
 
@@ -23,6 +23,7 @@ Install the loader for your Minecraft version. **Fabric also requires Fabric API
 | Minecraft | PatPatFGM Support | Female Gender Mod | PatPat |
 | --- | --- | --- | --- |
 | 1.20.1 | **0.1.7** | [`1.20-3.0.1`](https://modrinth.com/mod/female-gender/version/nYZ0oktX) | [`1.3.1+1.20.1+fabric`](https://modrinth.com/mod/patpat/version/kyQpRZZb) |
+| 1.21.1 | **0.1.7** | [`3.2.1+1.21`](https://modrinth.com/mod/female-gender/version/kJmjQvAS) | [`1.3.1+1.21.1+fabric`](https://modrinth.com/mod/patpat/version/TPDmfm0v) |
 | 1.21.4 | **0.1.6** | [`4.3.3+1.21.4`](https://modrinth.com/mod/female-gender/version/T31mEfNe) | [`1.3.1+1.21.4+fabric`](https://modrinth.com/mod/patpat/version/RgxSZon8) |
 | 1.21.7 | **0.1.6** | [`4.3.4+1.21.7`](https://modrinth.com/mod/female-gender/version/Z3yx6MPE) | [`1.3.1+1.21.7+fabric`](https://modrinth.com/mod/patpat/version/KNgGHAV5) |
 | 1.21.11 | **0.1.6** | [`5.0.0-Beta.3+1.21.11`](https://modrinth.com/mod/female-gender/version/W7WJBV1r) | [`1.3.1+1.21.11+fabric`](https://modrinth.com/mod/patpat/version/z8VBk6yE) |
@@ -47,7 +48,7 @@ Install the loader for your Minecraft version. **Fabric also requires Fabric API
 | --- | --- | --- | --- |
 | 1.20.1 | **0.1.6** | [3.1 release (CurseForge file 4896743)](https://www.curseforge.com/minecraft/mc-mods/female-gender-neoforge/files/4896743) | [1.3.1+1.20.1+forge](https://modrinth.com/mod/patpat/version/ukIOwIhP) |
 
-Use **Java 17** for Minecraft 1.20.1, **Java 21** for the 1.21.x builds, and **Java 25** for the 26.x builds. The Forge 1.20.1 build was tested on Forge **47.4.28**. The Fabric 1.20.1 build was tested with Fabric Loader **0.18.4**, [Fabric API 0.92.13+1.20.1](https://modrinth.com/mod/fabric-api/version/yrEIcolH), and optional [Mod Menu 7.2.2](https://modrinth.com/mod/modmenu/version/lEkperf6). [Fabric 1.20.1 QA results](docs/qa/1.20.1-fabric.md). If the add-on’s key binding is missing, check both dependencies against the matching row. The add-on does not register the key when either dependency is missing or does not match.
+Use **Java 17** for Minecraft 1.20.1, **Java 21** for the 1.21.x builds, and **Java 25** for the 26.x builds. The Forge 1.20.1 build was tested on Forge **47.4.28**. The Fabric 1.20.1 build was tested with Fabric Loader **0.18.4**, [Fabric API 0.92.13+1.20.1](https://modrinth.com/mod/fabric-api/version/yrEIcolH), and optional [Mod Menu 7.2.2](https://modrinth.com/mod/modmenu/version/lEkperf6). [Fabric 1.20.1 QA results](docs/qa/1.20.1-fabric.md). The Fabric 1.21.1 port was tested on Fabric Loader **0.18.4**, [Fabric API 0.116.19+1.21.1](https://modrinth.com/mod/fabric-api/version/xAFIszFy), and optional [Mod Menu 11.0.5](https://modrinth.com/mod/modmenu/version/6lgOkclV). [Fabric 1.21.1 QA results](docs/qa/1.21.1-fabric.md). If the add-on’s key binding is missing, check both dependencies against the matching row. The add-on does not register the key when either dependency is missing or does not match.
 
 ## Multiplayer
 
@@ -64,6 +65,7 @@ Each port has its own build under `ports/<minecraft>/<loader>/`. For example, to
 ```sh
 ./gradlew -p ports/26.1.2/neoforge build
 ./gradlew -p ports/1.20.1/fabric build
+./gradlew -p ports/1.21.1/fabric build
 ```
 
 On Windows use `gradlew.bat`. For Forge 1.20.1, use JDK 17 and a local [Gradle 8](https://docs.minecraftforge.net/en/fg-6.x/) installation: `gradle -p ports/1.20.1/forge build`. Build outputs are in the selected project’s `build/libs/` directory.
